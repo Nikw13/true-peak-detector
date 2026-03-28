@@ -1,0 +1,118 @@
+===========================================
+INSTRUCCIONES DE USO
+TRUE PEAK DETECTOR - ITU-R BS.1770-5
+===========================================
+
+AUTOR: Nicolas Vacca
+===========================================
+
+
+REQUISITOS
+-----------
+
+1. Python 3.8 o superior instalado
+2. Librerías necesarias:
+   - numpy
+   - scipy
+   - matplotlib
+
+Para instalar las librerías, ejecuta:
+   pip install -r requirements.txt
+
+
+CÓMO EJECUTAR LA INTERFAZ GRÁFICA
+----------------------------------
+
+1. Abre una terminal
+2. Navega a la carpeta del proyecto
+3. Ejecuta:
+   python src/truePeakGUI.py
+
+Esto abrirá una ventana con la interfaz gráfica.
+
+
+USO DE LA INTERFAZ
+-------------------
+
+1. CARGAR ARCHIVO DE AUDIO
+   - Haz clic en "Select Audio File"
+   - Selecciona un archivo WAV, MP3 o FLAC
+   - Se mostrarán: tasa de muestreo, canales, duración y bitrate
+
+2. GENERAR SEÑAL DE PRUEBA
+   - Selecciona el tipo de señal (Seno, Cuadrada, Alta Frecuencia, etc.)
+   - Ajusta la frecuencia si es necesario
+   - Haz clic en "Generate"
+
+3. ANALIZAR
+   - Selecciona el factor de sobremuestreo (4x recomendado)
+   - Haz clic en "ANALYZE"
+   - Verás los resultados:
+     * Pico de Muestra (Sample Peak)
+     * Pico Verdadero (True Peak)
+     * Posición del pico en el tiempo
+
+4. VER RESULTADOS EN GRÁFICO
+   - El gráfico muestra la forma de onda
+   - La línea roja indica dónde está el pico verdadero
+
+5. EXPORTAR RESULTADOS
+   - Haz clic en "Export"
+   - Se guardará un archivo .txt con todos los datos
+
+
+INTERPRETACIÓN DE RESULTADOS
+-----------------------------
+
+- dBTP (dB True Peak): Es la medida estándar de pico verdadero
+  * 0 dBTP = Nivel máximo (clipping)
+  * Valores negativos = headroom disponible
+  * Recomendado para broadcast: -1 dBTP o menos
+
+- Pico de Muestra: El método tradicional que solo mira las muestras
+- Pico Verdadero: Considera picos entre muestras (más preciso)
+
+
+EJECUTAR TESTS
+---------------
+
+Para verificar que el algoritmo funciona correctamente:
+
+   python tests/testTruePeak.py
+
+Para ver gráficos comparativos:
+
+   python tests/comparePeaks.py
+
+
+PROBLEMAS COMUNES
+-----------------
+
+1. "No module named..."
+   Solución: Ejecuta pip install -r requirements.txt
+
+2. Error al cargar archivo
+   Verifica que el archivo sea WAV, MP3 o FLAC
+
+3. La interfaz se ve pequeña
+   La resolución recomendada es 1500x900
+
+
+INFORMACIÓN TÉCNICA
+-------------------
+
+Este programa implementa el estándar ITU-R BS.1770-5 de la ITU
+(International Telecommunication Union) para medición de picos
+verdaderos en audio digital.
+
+El algoritmo usa sobremuestreo (oversampling) para detectar picos
+que ocurren entre las muestras discretas del audio.
+
+
+CONTACTO
+--------
+
+Autor: Nicolas Vacca
+Licencia: MIT
+
+===========================================
